@@ -1,0 +1,87 @@
+{
+  "year": 2026,
+  "verifiedAt": "2026-11-30",
+  "sources": {
+    "S1": { "title": "건강검진 실시기준(보건복지부 고시 제2026-6호, 2026.1.7.) 별표 1", "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000272270" },
+    "S2": { "title": "국민건강보험법 시행령 제25조(건강검진) — 2년마다 1회, 비사무직 직장가입자는 1년에 1회", "url": "https://www.law.go.kr/lsInfoP.do?lsiSeq=289701" },
+    "S3": { "title": "암관리법 시행령 별표 1(암의 종류별 검진주기와 연령 기준 등)", "url": "https://www.law.go.kr/lsInfoP.do?lsiSeq=281743" },
+    "S4": { "title": "암검진 실시기준(보건복지부 고시 제2025-220호, 2026.1.1. 시행) 제4조·제10조·제11조", "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000270432" },
+    "S5": { "title": "질병관리청 2026-2027절기 인플루엔자·코로나19 국가예방접종 안내(2026.10.2. 정책브리핑)", "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148972954" },
+    "S6": { "title": "질병관리청 보도자료 — 12세 남성 청소년 HPV 무료접종(2026.5.6. 시작)", "url": "https://www.kdca.go.kr/bbs/kdca/42/310762/artclView.do" },
+    "S7": { "title": "보건복지부 보도자료 — 흉부 방사선 검사 대상 50세 이상으로 조정(2027년 시행)", "url": "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1488455" },
+    "S8": { "title": "질병관리청 — 2025년부터 56세(2025년 기준 1969년생) C형간염 항체검사 도입", "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148933042" },
+    "S9": { "title": "질병관리청 2026-2027절기 인플루엔자 국가예방접종 대상(어린이 2012.1.1.~2026.8.31. 출생, 어르신 1961.12.31. 이전 출생)", "url": "https://nip.kdca.go.kr" },
+    "S11": { "title": "질병관리청 보도자료(2026.9.16.) — 1회 접종 어린이 9월 21일로 앞당김, 어르신 고위험군 10월 6일부터", "url": "https://www.kdca.go.kr/bbs/kdca/41/312642/artclView.do" },
+    "S12": { "title": "국민건강보험공단 건강iN — 일반건강검진 검사항목별 대상 연령(이상지질혈증 남 24·28·32세…, 여 40·44·48세…)", "url": "https://www.nhis.or.kr/nhis/healthin/wbhaca04500m01.do" },
+    "S10": { "title": "질병관리청 예방접종도우미 — 65세 이상 폐렴구균(PPSV23) 국가예방접종", "url": "https://nip.kdca.go.kr" }
+  },
+  "general": {
+    "minAge": 20,
+    "medicalAidMaxAge": 64,
+    "medicalAidTransitionMinAge": 66,
+    "common": [
+      { "id": "consult", "name": "문진·진찰·상담", "src": "S1" },
+      { "id": "body", "name": "키·몸무게·비만도·허리둘레", "src": "S1" },
+      { "id": "bp", "name": "혈압", "src": "S1" },
+      { "id": "eye_ear", "name": "시력·청력", "src": "S1" },
+      { "id": "cxr", "name": "흉부 방사선 촬영", "src": "S1", "note2027": "2027년부터 50세 이상으로 조정 예정(고위험 직업군 제외)", "note2027src": "S7" },
+      { "id": "urine", "name": "요단백", "src": "S1" },
+      { "id": "blood", "name": "혈액검사(혈색소·공복혈당·AST·ALT·감마지티피·크레아티닌·신사구체여과율)", "src": "S1" },
+      { "id": "oral", "name": "구강검진", "src": "S1" }
+    ],
+    "byAge": [
+      { "id": "lipid", "name": "이상지질혈증(콜레스테롤 4종)", "rule": "lipid", "src": "S12", "detail": "남성 24·28·32세…, 여성 40·44·48세…(4년마다)" },
+      { "id": "hbv", "name": "B형간염 표면항원·항체", "ages": [40], "src": "S1", "detail": "40세(이미 보균자이거나 항체가 있으면 제외)" },
+      { "id": "hcv", "name": "C형간염 항체", "ages": [56], "src": ["S1", "S8"], "detail": "56세" },
+      { "id": "bmd", "name": "골밀도", "ages": [54, 60, 66], "sex": "F", "src": "S1", "detail": "여성 54·60·66세" },
+      { "id": "pft", "name": "폐기능", "ages": [56, 66], "src": "S1", "detail": "56·66세" },
+      { "id": "cog", "name": "인지기능장애(KDSQ-C)", "minAge": 66, "src": "S1", "detail": "66세 이상, 2년마다(66·68·70세…)", "evenOnly": true },
+      { "id": "lifestyle", "name": "생활습관평가(흡연·음주·운동·영양·비만)", "ages": [40, 50, 60, 70], "src": "S1", "detail": "40·50·60·70세" },
+      { "id": "phq9", "name": "정신건강검사 — 우울증(PHQ-9)", "rule": "phq9", "src": "S1", "detail": "20~34세 2년마다, 35~39·40~49·50~59·60~69·70~79세는 구간마다 1번" },
+      { "id": "cape15", "name": "정신건강검사 — 조기정신증(CAPE-15)", "minAge": 20, "maxAge": 34, "src": "S1", "detail": "20~34세, 2년마다(20·22…34세)", "evenOnly": true },
+      { "id": "frailty", "name": "노인신체기능(낙상검사)", "ages": [66, 70, 80], "src": "S1", "detail": "66·70·80세" },
+      { "id": "plaque", "name": "치면세균막 검사", "ages": [40], "src": "S1", "detail": "40세" }
+    ],
+    "phq9Bands": [[35, 39], [40, 49], [50, 59], [60, 69], [70, 79]]
+  },
+  "cancer": [
+    { "id": "stomach", "name": "위암", "minAge": 40, "cycle": "2y", "test": "위내시경", "copay": 10, "src": "S3" },
+    { "id": "colorectal", "name": "대장암", "minAge": 50, "cycle": "1y", "test": "분변잠혈검사(양성이면 대장내시경)", "copay": 0, "src": "S3" },
+    { "id": "liver", "name": "간암", "minAge": 40, "cycle": "6m", "risk": "liver", "test": "간초음파 + 혈청 알파태아단백", "copay": 10, "src": "S3" },
+    { "id": "breast", "name": "유방암", "minAge": 40, "sex": "F", "cycle": "2y", "test": "유방촬영술", "copay": 10, "src": "S3" },
+    { "id": "cervical", "name": "자궁경부암", "minAge": 20, "sex": "F", "cycle": "2y", "test": "자궁경부세포검사", "copay": 0, "src": "S3" },
+    { "id": "lung", "name": "폐암", "minAge": 54, "maxAge": 74, "cycle": "2y", "risk": "lung", "test": "저선량 흉부 CT", "copay": 10, "src": "S3" }
+  ],
+  "cancerRisk": {
+    "liver": "간경변증, B형간염 항원 양성, C형간염 항체 양성, B형·C형 간염 바이러스에 의한 만성 간질환",
+    "lung": "30갑년(하루 평균 갑 수 × 흡연 연수) 이상 흡연력이 있는 현재 흡연자",
+    "lungFormer": "예전에 국가 폐암검진을 받은 뒤 담배를 끊었다면 끊은 지 15년 안까지(74세까지) 계속 대상"
+  },
+  "vaccines": {
+    "season": "2026-2027절기",
+    "flu": {
+      "childBornFrom": "2012-01-01",
+      "childBornTo": "2026-08-31",
+      "elderBornBefore": "1961-12-31",
+      "childStart2dose": "2026-09-21",
+      "childStart1dose": "2026-09-21",
+      "pregnantStart": "2026-09-21",
+      "elderStart": { "75": "2026-10-06", "70": "2026-10-12", "65": "2026-10-15" },
+      "elderRiskStart": "2026-10-06",
+      "end": "2027-04-30",
+      "src": "S11"
+    },
+    "covid": {
+      "elderBornBefore": "1961-12-31",
+      "elderStart": { "70": "2026-10-12", "65": "2026-10-15" },
+      "riskStart": "2026-10-12",
+      "end": "2027-06-30",
+      "src": "S5"
+    },
+    "pneumo": { "elderBornBefore": "1961-12-31", "vaccine": "폐렴구균 23가 다당백신(PPSV23)", "src": "S10" },
+    "hpv": { "femaleBornFrom": 2008, "femaleBornTo": 2014, "maleBornYear": 2014, "maleStart": "2026-05-06", "lowIncomeFemaleBornFrom": 1999, "lowIncomeFemaleBornTo": 2007, "src": "S6" }
+  },
+  "deadlines": {
+    "screeningEnd": "2026-12-31"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules
+.git
+.env
+data/raw
+video
+docs
+web/media
+test
+*.md
+deploy.sh
+setup_https.sh
+scripts
+__pycache__

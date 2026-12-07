@@ -1,0 +1,19 @@
+{
+  "name": "checkup-agent",
+  "version": "1.0.0",
+  "description": "올해 내 검진·접종 챙기기 — 국가건강검진·암검진·무료 예방접종 판정 MCP",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "start": "node src/server.mjs",
+    "live": "node scripts/live_check.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  }
+}

@@ -1,0 +1,326 @@
+[
+  {
+    "id": "T1",
+    "title": "56세 여성 — C형간염·폐기능 추가, 여성 암검진 4종",
+    "input": {
+      "birthYear": 1970,
+      "sex": "F",
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "general.eligible": true,
+      "general.items.includes": [
+        "C형간염 항체",
+        "폐기능"
+      ],
+      "cancer.eligible": [
+        "위암",
+        "대장암",
+        "유방암",
+        "자궁경부암"
+      ],
+      "cancer.conditional": [
+        "간암",
+        "폐암"
+      ],
+      "vaccines.eligible": [],
+      "deadline.daysLeft": 30
+    }
+  },
+  {
+    "id": "T2",
+    "title": "40세 남성 — B형간염·생활습관평가·치면세균막, 위암 시작",
+    "input": {
+      "birthYear": 1986,
+      "sex": "M",
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "general.eligible": true,
+      "general.items.includes": [
+        "B형간염 표면항원·항체",
+        "생활습관평가(흡연·음주·운동·영양·비만)",
+        "치면세균막 검사"
+      ],
+      "cancer.eligible": [
+        "위암"
+      ],
+      "vaccines.eligible": []
+    }
+  },
+  {
+    "id": "T3",
+    "title": "1961년생(65세) 남성 흡연 35갑년 — 일반검진·위암·폐암은 내년, 대장암 올해, 독감·코로나·폐렴구균 무료",
+    "input": {
+      "birthYear": 1961,
+      "sex": "M",
+      "currentSmoker": true,
+      "packYears": 35,
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "general.eligible": false,
+      "general.nextYear": 2027,
+      "cancer.eligible": [
+        "대장암"
+      ],
+      "cancer.next_year": [
+        "위암",
+        "폐암"
+      ],
+      "vaccines.eligible": [
+        "인플루엔자(독감)",
+        "코로나19",
+        "폐렴구균"
+      ]
+    }
+  },
+  {
+    "id": "T4",
+    "title": "1962년생(64세) 여성 흡연 30갑년 — 폐암 포함 올해 대상, 독감 무료 아님",
+    "input": {
+      "birthYear": 1962,
+      "sex": "F",
+      "currentSmoker": true,
+      "packYears": 30,
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "general.eligible": true,
+      "cancer.eligible": [
+        "위암",
+        "대장암",
+        "유방암",
+        "자궁경부암",
+        "폐암"
+      ],
+      "vaccines.eligible": []
+    }
+  },
+  {
+    "id": "T5",
+    "title": "1993년생 여성 — 올해 대상 없음, 자궁경부암 내년",
+    "input": {
+      "birthYear": 1993,
+      "sex": "F",
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "general.eligible": false,
+      "cancer.eligible": [],
+      "cancer.next_year": [
+        "자궁경부암"
+      ],
+      "deadline.message": "올해 받을 국가검진이 없습니다."
+    }
+  },
+  {
+    "id": "T6",
+    "title": "1995년생 남성 사무직 아님 — 홀짝 무관 매년 대상",
+    "input": {
+      "birthYear": 1995,
+      "sex": "M",
+      "nonOfficeWorker": true,
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "general.eligible": true
+    }
+  },
+  {
+    "id": "T7",
+    "title": "1966년생 여성 보험료 하위 50%, 2023년 대장내시경 — 본인부담 없음, 대장암 면제",
+    "input": {
+      "birthYear": 1966,
+      "sex": "F",
+      "lowPremium": true,
+      "today": "2026-12-01",
+      "colonoscopyYear": 2023
+    },
+    "expect": {
+      "cancer.eligible": [
+        "위암",
+        "유방암",
+        "자궁경부암"
+      ],
+      "cancer.exempt": [
+        "대장암"
+      ],
+      "cancer.copay.위암": "본인부담 없음"
+    }
+  },
+  {
+    "id": "T8",
+    "title": "2014년생 남아 — HPV(올해 새로 생김)·독감 무료",
+    "input": {
+      "birthDate": "2014-03-10",
+      "sex": "M",
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "general.eligible": false,
+      "vaccines.eligible": [
+        "인플루엔자(독감)",
+        "사람유두종바이러스(HPV)"
+      ]
+    }
+  },
+  {
+    "id": "T9",
+    "title": "2026년 9월생 아기 — 이번 절기 독감 무료 대상 아님",
+    "input": {
+      "birthDate": "2026-09-15",
+      "sex": "F",
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "vaccines.eligible": []
+    }
+  },
+  {
+    "id": "T10",
+    "title": "임신 중인 1998년생 여성 — 독감 무료, 일반검진·자궁경부암 대상",
+    "input": {
+      "birthYear": 1998,
+      "sex": "F",
+      "pregnant": true,
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "general.eligible": true,
+      "cancer.eligible": [
+        "자궁경부암"
+      ],
+      "vaccines.eligible": [
+        "인플루엔자(독감)"
+      ]
+    }
+  },
+  {
+    "id": "T11",
+    "title": "의료급여 1980년생 남성 — 일반검진 대상, 암검진 본인부담 없음",
+    "input": {
+      "birthYear": 1980,
+      "sex": "M",
+      "coverage": "medical_aid",
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "general.eligible": true,
+      "cancer.eligible": [
+        "위암"
+      ],
+      "cancer.copay.위암": "본인부담 없음"
+    }
+  },
+  {
+    "id": "T12",
+    "title": "기한이 지난 뒤(2027-01-05) — 미수검자 추가신청 안내",
+    "input": {
+      "birthYear": 1970,
+      "sex": "M",
+      "today": "2027-01-05"
+    },
+    "expect": {
+      "deadline.daysLeft": 0,
+      "deadline.warningExists": true
+    }
+  },
+  {
+    "id": "T13",
+    "title": "1990년생 남성(36세) — 이상지질혈증 검사 차례(24·28·32·36세…)",
+    "input": {
+      "birthYear": 1990,
+      "sex": "M",
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "general.eligible": true,
+      "general.items.includes": [
+        "이상지질혈증(콜레스테롤 4종)"
+      ]
+    }
+  },
+  {
+    "id": "T14",
+    "title": "1962년생 남성, 예전 폐암검진 받고 5년 전 금연(35갑년) — 폐암 계속 대상",
+    "input": {
+      "birthYear": 1962,
+      "sex": "M",
+      "currentSmoker": false,
+      "packYears": 35,
+      "lungScreenedBefore": true,
+      "yearsSinceQuit": 5,
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "cancer.eligible": [
+        "위암",
+        "대장암",
+        "폐암"
+      ]
+    }
+  },
+  {
+    "id": "T15",
+    "title": "1966년생 남성, 2021년 대장내시경 — 5년째인 2026년 다시 대상",
+    "input": {
+      "birthYear": 1966,
+      "sex": "M",
+      "colonoscopyYear": 2021,
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "cancer.eligible": [
+        "위암",
+        "대장암"
+      ]
+    }
+  },
+  {
+    "id": "T16",
+    "title": "2026-08-01생 아기 — 독감 무료, 생후 6개월인 2027-02-01부터",
+    "input": {
+      "birthDate": "2026-08-01",
+      "sex": "F",
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "vaccines.eligible": [
+        "인플루엔자(독감)"
+      ],
+      "vaccine.period.인플루엔자(독감)": "2027-02-01 ~ 2027-04-30"
+    }
+  },
+  {
+    "id": "T17",
+    "title": "1999년생 여성 — HPV 저소득층 조건부(1999~2007년생)",
+    "input": {
+      "birthYear": 1999,
+      "sex": "F",
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "vaccines.conditional": [
+        "사람유두종바이러스(HPV)"
+      ]
+    }
+  },
+  {
+    "id": "T18",
+    "title": "2005년생(21세) 비사무직 남성 — 매년 대상, 홀수 나이라 정신건강검사 없음",
+    "input": {
+      "birthYear": 2005,
+      "sex": "M",
+      "nonOfficeWorker": true,
+      "today": "2026-12-01"
+    },
+    "expect": {
+      "general.eligible": true,
+      "general.items.excludes": [
+        "정신건강검사 — 우울증(PHQ-9)",
+        "정신건강검사 — 조기정신증(CAPE-15)"
+      ]
+    }
+  }
+]
